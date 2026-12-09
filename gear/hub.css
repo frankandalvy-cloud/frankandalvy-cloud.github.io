@@ -52,3 +52,24 @@
   .mast__nav a:nth-child(1) { display: none; }
   .mast__nav a:nth-child(n+2) { display: inline; }
 }
+
+/* scenic mood bands: decorative stills (AI-made, labelled), lazy, explicit size, reduced-motion safe (video poster stays) */
+.scenic { margin: var(--s-9) 0 0; position: relative; }
+.scenic picture, .scenic .loop__video { display: block; }
+.scenic img, .scenic .loop__video { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; background: var(--surface); }
+.scenic--loop { overflow: hidden; }
+.scenic__cap { position: absolute; right: var(--s-4); bottom: var(--s-3); max-width: 70%; padding: var(--s-1) var(--s-3); background: var(--bg); color: var(--muted); text-align: right; }
+.scenic--loop .scenic__cap { left: auto; }
+@media (max-width: 599px) { .scenic img, .scenic .loop__video { aspect-ratio: 4 / 3; } .scenic--loop .loop__toggle { left: var(--s-3); bottom: var(--s-3); } .scenic__cap { max-width: 56%; font-size: 0.6875rem; } }
+.hub-section:last-of-type { padding-bottom: var(--s-9); }
+
+/* our own V6 detail photos, two across */
+.bag__details { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+.bag__details figure { margin: 0; }
+.bag__details img { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; background: var(--surface); }
+.bag__details figcaption { margin-top: var(--s-3); color: var(--muted); }
+@media (min-width: 600px) { .bag__details { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); } }
+
+/* H1: "we point to" stays on one line (no-break spaces); a smaller size on the narrowest phones so it still fits at 320 */
+.hero--hub .hero__title .line { overflow-wrap: normal; }
+@media (max-width: 359px) { .hero--hub .hero__title { font-size: 2.125rem; } }
