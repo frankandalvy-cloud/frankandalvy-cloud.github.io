@@ -1,0 +1,54 @@
+/* /gear/ hub · additions only, on top of the house tokens.css + base.css + hero.css + guide-door.css + footer.css + motion.css.
+   Tokens only, no hex, no fills, hard edges. One gold hairline (above "All picks"). */
+.hero__disclosure { display: grid; gap: 2px; }
+.hero--hub .hero__media img { object-position: 50% 58%; }
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 700px) { .hero--hub .hero__media img { object-position: 50% 46%; } }
+
+.hub-section { padding-top: var(--s-9); }
+.hub-section .section__head p { color: var(--muted); }
+.hub-section:last-of-type { padding-bottom: var(--s-9); }
+
+/* two guide doors instead of the four-door grid */
+@media (min-width: 768px) { .doors--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .doors--two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gutter) * 2); } }
+
+/* In my bag: our own photo + the one product we own */
+.bag { display: grid; gap: var(--s-6); }
+.bag__media { margin: 0; }
+.bag__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+.bag__cap { margin-top: var(--s-3); color: var(--muted); }
+.bag__text { display: grid; gap: var(--s-4); align-content: start; }
+.bag__text p { max-width: 44ch; }
+.bag__note { color: var(--muted); }
+.bag__label { color: var(--ink); }
+.bag__text .btn { justify-self: start; margin-top: var(--s-2); }
+@media (max-width: 767px) { .bag__text .btn { width: 100%; justify-self: stretch; } }
+@media (min-width: 900px) {
+  .bag { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-8); align-items: center; }
+}
+
+/* the shorter list */
+.picks-intro { padding-top: var(--s-10); display: grid; gap: var(--s-4); }
+.picks-intro .rule--gold { width: min(100%, 240px); margin-bottom: var(--s-3); }
+.picks-intro p { color: var(--muted); max-width: var(--measure); }
+.picks-intro .picks-intro__label { color: var(--ink); }
+.picks-intro + .hub-section { padding-top: var(--s-8); }
+.picks { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.pick { display: grid; gap: var(--s-3); padding-block: var(--s-5); border-top: 1px solid var(--line); }
+.pick__main { display: grid; gap: var(--s-2); }
+.pick__line { max-width: 52ch; }
+.pick .btn { justify-self: start; }
+@media (max-width: 767px) { .pick .btn { width: 100%; justify-self: stretch; white-space: normal; text-align: center; } }
+@media (min-width: 768px) {
+  .pick { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--gutter); align-items: center; }
+  .pick .btn { justify-self: end; }
+}
+.footer__checked { color: var(--muted); font-size: var(--step-disclosure); }
+.footer__checked .link { color: var(--ink); }
+
+/* phones: base.css keeps only the first nav link under 480px; the hub shows its two jump links instead (checked at 320px) */
+@media (max-width: 479px) {
+  .mast__nav { gap: var(--s-4); }
+  .mast__nav a:nth-child(1) { display: none; }
+  .mast__nav a:nth-child(n+2) { display: inline; }
+}
