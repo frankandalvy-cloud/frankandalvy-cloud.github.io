@@ -1,0 +1,195 @@
+/* A-002 gift guide · page.css (staged by GTG BUILD 2026-12-08)
+   Additions only, on top of the house tokens.css + base.css + hero.css + footer.css + method.css + motion.css.
+   Tokens only: no new colours, fonts or sizes. Same type scale (t-display, t-h2, t-h3, t-label, body).
+   Gold appears once on the page: the hairline that opens the kit index (.index .rule--gold). Hard edges, no shadows,
+   no fills behind cards. Motion: transform/opacity only, inside prefers-reduced-motion: no-preference. */
+
+/* ---- masthead links reach 44px ---- */
+.mast__nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---- hero: the two disclosure lines sit together, straight after the promise ---- */
+.hero__disclosure { display: grid; gap: 2px; }
+.hero--gift .hero__media img { object-position: 50% 58%; }
+@media (min-width: 900px) and (orientation: landscape) and (min-height: 700px) {
+  .hero--gift .hero__media img { object-position: 50% 46%; }
+}
+
+/* ---- kit index: the page's table of contents, right after the hero ---- */
+.index { padding-block: var(--s-9); }
+.index__grid { display: grid; gap: var(--s-7); }
+.index__head { display: grid; gap: var(--s-4); align-content: start; }
+.index__head .rule--gold { width: 4rem; margin-bottom: var(--s-3); }
+.index__note { color: var(--muted); max-width: 40ch; }
+.index__ship { font-weight: 500; }
+.index__list { border-bottom: 1px solid var(--line); }
+.index__link {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--s-4);
+  row-gap: var(--s-1);
+  min-height: 44px;
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.index__n { color: var(--muted); font-size: var(--step-label); font-weight: 500; letter-spacing: var(--track-label); font-variant-numeric: tabular-nums; }
+.index__name { font-size: var(--step-h3); font-weight: 500; line-height: 1.15; }
+.index__tier { grid-column: 2; color: var(--muted); }
+.index__link:hover .index__name, .index__link:focus-visible .index__name { color: var(--ink); }
+@media (min-width: 600px) {
+  .index__link { grid-template-columns: 3rem minmax(0, 1fr) auto; }
+  .index__tier { grid-column: 3; }
+}
+@media (min-width: 1024px) {
+  .index { padding-block: var(--s-10); }
+  .index__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-9); align-items: start; }
+}
+
+/* ---- a kit: four structures so no two neighbours repeat (fix round 2026-12-08)
+   01 sticky split, still left · 02 full-bleed 21:9 band, then text + rows · 03 text and a 3:2 still side by side,
+   rows in two columns · 04 sticky split, still right · 05 wide head, one 2:1 still, rows in two columns.
+   Each kit's disclosure sits in its head, above the kit's first Amazon link (pins deep-link to every kit). ---- */
+.bundle { padding-block: var(--s-9); border-top: 1px solid var(--line); }
+.bundle__grid { display: grid; gap: var(--s-7); }
+.bundle__head { display: grid; gap: var(--s-6); align-content: start; }
+.bundle__text { display: grid; gap: var(--s-5); align-content: start; }
+.bundle__intro { display: grid; gap: var(--s-4); }
+.bundle__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); color: var(--muted); }
+.bundle__tier { color: var(--ink); padding-left: var(--s-4); border-left: 1px solid var(--line); }
+.bundle__use { font-size: 1.1875rem; line-height: 1.55; max-width: 40ch; }
+.bundle__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); }
+.bundle__media img, .bundle__band img, .bundle__wide img { width: 100%; height: 100%; object-fit: cover; }
+#winter-putting-kit .bundle__media img { object-position: 50% 60%; }
+
+/* kit 02: the band runs edge to edge above the kit */
+.bundle--band { padding-top: 0; }
+.bundle__band { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); margin-bottom: var(--s-8); }
+@media (min-width: 768px) { .bundle__band { aspect-ratio: 21 / 9; margin-bottom: var(--s-9); } }
+
+/* kit 03: text and still in one row, then the rows */
+.bundle__head--row { margin-bottom: var(--s-7); }
+.bundle--stack .bundle__media { aspect-ratio: 3 / 2; }
+
+/* kit 05: wide head, one wide still */
+.bundle__head--wide { margin-bottom: var(--s-7); }
+.bundle__head--wide .bundle__use { max-width: 48ch; }
+.bundle__wide { aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface); margin-bottom: var(--s-7); }
+@media (min-width: 768px) { .bundle__wide { aspect-ratio: 2 / 1; } }
+.bundle__also { margin-top: var(--s-6); max-width: 60ch; color: var(--muted); }
+.bundle__also a { color: var(--ink); }
+
+@media (min-width: 1024px) {
+  .bundle { padding-block: var(--s-10); }
+  .bundle--band { padding-top: 0; }
+  .bundle__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-9); align-items: start; }
+  .bundle__grid > .bundle__head { position: sticky; top: var(--s-6); }
+  .bundle__grid .bundle__media { aspect-ratio: 5 / 4; }
+  .bundle--flip .bundle__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .bundle--flip .bundle__head { grid-column: 2; grid-row: 1; }
+  .bundle--flip .bundle__items { grid-column: 1; grid-row: 1; }
+  .bundle__head--row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-9); align-items: end; margin-bottom: var(--s-8); }
+  .bundle__head--wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-9); align-items: end; }
+  .bundle__head--wide .bundle__text { display: contents; }
+  .bundle__head--wide .kit-disclosure { align-self: end; }
+}
+
+/* ---- item rows: a printed-catalogue line, never wrapped in a link ---- */
+.items { border-bottom: 1px solid var(--line); }
+.item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--s-4);
+  padding-block: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+.item__n { color: var(--muted); padding-top: 0.45em; font-variant-numeric: tabular-nums; }
+.item__body { display: grid; gap: var(--s-3); align-content: start; }
+.item__label { color: var(--muted); }
+.item__label--own { color: var(--ink); }
+.item__line { max-width: 56ch; }
+.item__fit { max-width: 52ch; color: var(--muted); }
+.item__specs dt { color: var(--muted); margin-bottom: var(--s-1); }
+.item__specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); margin-top: var(--s-2); max-width: 60ch; }
+.item__specs > div { border-top: 1px solid var(--line); padding-top: var(--s-2); }
+.item__specs dd { font-variant-numeric: tabular-nums; }
+.item__specs-wide { grid-column: 1 / -1; }
+.item__source { font-size: var(--step-disclosure); color: var(--muted); max-width: 60ch; }
+.item__source a { color: var(--ink); padding-block: 0; }
+.item__cta { margin-top: var(--s-1); }
+/* the buy link: house text link, one per row, 44px tall tap area; the hero CTA stays the only filled button */
+.item__buy { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding-block: 0; font-weight: 500; }
+.item__buy::after { bottom: 9px; }
+.item__arrow { font-weight: 400; }
+/* phones: the row body takes the full width; the number sits inline before the status label */
+@media (max-width: 767px) {
+  .item { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); row-gap: var(--s-3); }
+  .item__body { display: contents; }
+  .item__body > * { grid-column: 1 / -1; }
+  .item__n { grid-column: 1; padding-top: 0; }
+  .item__body > .item__label { grid-column: 2; }
+}
+@media (min-width: 768px) {
+  .item { grid-template-columns: 3rem minmax(0, 1fr); column-gap: var(--gutter); }
+}
+@media (min-width: 900px) {
+  .items--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gutter) * 3); }
+}
+
+/* the rangefinder note (owned, discontinued: said plainly) */
+.kit-note { display: grid; gap: var(--s-2); margin-top: var(--s-6); max-width: 56ch; }
+.kit-note p:last-child { color: var(--muted); }
+.kit-note a { color: var(--ink); }
+
+/* every kit opens with both disclosure lines, above its first link: >= 15px, --ink, never hidden or muted */
+.kit-disclosure { display: grid; gap: 2px; margin-top: var(--s-2); }
+.kit-disclosure p { font-size: var(--step-disclosure); line-height: 1.5; color: var(--ink); max-width: var(--measure); }
+
+/* ---- shop by golfer: four types, each pointing at the kit numbers it names ---- */
+.golfers { padding-block: var(--s-9) var(--s-6); border-top: 1px solid var(--line); }   /* short tail: How we pick follows */
+.golfers__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-8); }
+.golfers__intro { color: var(--muted); max-width: 44ch; }
+.golfers__list { display: grid; gap: var(--s-7) var(--gutter); }
+.golfer { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.golfer__line { color: var(--muted); max-width: 34ch; }
+.golfer__go { display: grid; justify-items: start; margin-top: var(--s-2); }
+.golfer__go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+@media (min-width: 768px) { .golfers__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) {
+  .golfers__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .golfer__name { min-height: 2.3em; }   /* the four names take two lines' room, so the kit links line up */
+}
+@media (min-width: 1024px) { .golfers { padding-block: var(--s-10) var(--s-8); } }
+
+/* ---- how we pick ---- */
+.pick { padding-block: var(--s-9) var(--s-8); }
+@media (min-width: 1024px) { .pick { padding-block: var(--s-10) var(--s-9); } }
+
+/* ---- footer close ---- */
+.footer__close .disclosure + .disclosure { margin-top: calc(-1 * var(--s-3) + 2px); }
+.footer__checked { color: var(--muted); font-size: var(--step-disclosure); }
+
+/* ---- motion (only when the reader allows it) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .index__name { display: inline-block; transition: transform var(--t-lift) var(--fa-ease); }
+  .index__link:hover .index__name { transform: translateX(6px); }
+}
+
+/* ---- GTG SITE merge 12-08: critic fix 3 on the house AmazonLink markup ----
+   build.py writes every Amazon link as a.btn.btn--secondary (one anchor rule, data-gtg-* attributes).
+   On this page the row link is restyled as the quiet text link the critic asked for, so the hero CTA stays the
+   only boxed button. Same tap height (44px) and the same draw-on underline as .link. */
+.item__cta .btn {
+  position: relative; justify-content: flex-start; gap: var(--s-2);
+  min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink);
+  font-size: inherit; letter-spacing: 0; text-transform: none; white-space: normal;
+}
+.item__cta .btn:hover { background: transparent; color: var(--ink); }
+.item__cta .btn::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px;
+  background: currentColor; transform-origin: left center; transform: scaleX(0.28);
+}
+.item__cta .btn:hover::after, .item__cta .btn:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .item__cta .btn::after { transition: transform var(--t-hover) var(--fa-ease); }
+}

@@ -1,0 +1,69 @@
+/* OwnerPage (single-product owner page, F-002) · staged by GTG BUILD 2026-12-08.
+   Adds: type-only hero, spec-for-spec compare table, "Which one?" pair. Tokens + base.css only; no hex, no fills,
+   hard edges, one gold hairline (hero) per screen. Loads after base.css, product-row.css, faq.css, footer.css, product-specs.css. */
+
+/* ---- hero, type only until Alvin's owner photos land ---- */
+.opage-hero { padding-block: var(--s-8) var(--s-8); display: grid; gap: var(--s-5); }
+.opage-hero__kicker { color: var(--muted); }
+.opage-hero__title { max-width: 13ch; }
+.opage-hero__title .line { display: block; }
+.opage-hero__sub { max-width: 52ch; }
+.opage-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); margin-top: var(--s-2); }
+.opage-hero .rule--gold { width: min(100%, 240px); margin-top: var(--s-6); }
+@media (max-width: 767px) {
+  .opage-hero { padding-block: var(--s-6) var(--s-7); gap: var(--s-4); }
+  .opage-hero__actions .btn { width: 100%; }
+  .opage-hero .rule--gold { margin-top: var(--s-4); }
+}
+
+/* ---- owner photo (GTG SITE 12-08: T-003's upright crops of our own V6 Shift photo; people check in build/qa/people_check.md) ---- */
+.opage-hero__media { margin: var(--s-4) 0 0; max-width: 1100px; }
+.opage-hero__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+.opage-hero__cap { margin-top: var(--s-3); color: var(--muted); }
+
+/* ---- section heads on this page ---- */
+.opage-section { padding-block: var(--s-9) 0; }
+.opage-section:last-of-type { padding-bottom: var(--s-9); }
+.opage-section .section__head { margin-bottom: var(--s-6); }
+.opage-section .section__head p { color: var(--muted); }
+
+/* ---- compare table: two maker pages, value as printed, differences labelled (no better/worse) ---- */
+.compare-wrap { max-width: 64rem; }
+.compare { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.compare col.compare__c-spec { width: 30%; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: var(--s-4) var(--s-4) var(--s-4) 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.compare thead th { border-top: 0; padding-bottom: var(--s-5); vertical-align: bottom; }
+.compare thead th .t-h3 { display: block; }
+.compare__src { display: block; margin-top: var(--s-2); font-size: var(--step-disclosure); line-height: 1.45; font-weight: 400; color: var(--muted); letter-spacing: 0; text-transform: none; }
+.compare__src a { color: var(--ink); }
+.compare__src .link { display: inline; padding: 0; text-decoration: underline; text-decoration-thickness: 1px; } /* wraps cleanly inside a narrow cell */
+.compare__src .link::after { display: none; }
+.compare tbody th { font-weight: 400; }
+.compare__group th { padding-top: var(--s-7); padding-bottom: var(--s-3); color: var(--ink); border-top: 0; }
+.compare__flag { display: block; margin-top: var(--s-1); color: var(--ink); }
+.compare__spec { color: var(--muted); }
+.compare__none { color: var(--muted); }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+@media (max-width: 767px) {
+  .compare { font-size: 0.9375rem; line-height: 1.45; }
+  .compare col.compare__c-spec { width: 31%; }
+  .compare th, .compare td { padding: var(--s-3) var(--s-3) var(--s-3) 0; }
+  .compare thead th .t-h3 { font-size: 1.0625rem; }
+  .compare__flag { font-size: 0.6875rem; letter-spacing: 0.18em; }
+}
+
+/* ---- "Which one?" pair ---- */
+.which { display: grid; gap: var(--s-7); }
+.which__item { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.which__label { color: var(--muted); }
+.which__item p { max-width: 48ch; }
+.which__fit { color: var(--ink); }
+.which__item .btn { justify-self: start; margin-top: var(--s-3); }
+@media (max-width: 767px) {
+  .which { grid-template-columns: minmax(0, 1fr); }   /* GTG SITE 12-08: 320px overflow fix, the button's nowrap label set the column width */
+  .which__item .btn { width: 100%; justify-self: stretch; white-space: normal; text-align: center; }
+}
+@media (min-width: 768px) { .which { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gutter) * 2); } }
+
+/* ---- footer close on this page ---- */
+.footer__close .link { justify-self: start; }

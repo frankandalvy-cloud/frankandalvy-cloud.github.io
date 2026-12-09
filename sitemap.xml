@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- T-001 deploy set; deploy as /sitemap.xml only after every listed page answers 200. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- LIVE -->
+  <url><loc>https://frankandalvy-cloud.github.io/</loc></url>
+  <!-- LIVE -->
+  <url><loc>https://frankandalvy-cloud.github.io/gear/</loc></url>
+  <!-- LIVE -->
+  <url><loc>https://frankandalvy-cloud.github.io/prompts/</loc></url>
+  <!-- LIVE -->
+  <url><loc>https://frankandalvy-cloud.github.io/privacy.html</loc></url>
+  <!-- LIVE -->
+  <url><loc>https://frankandalvy-cloud.github.io/terms.html</loc></url>
+  <!-- SHIPPING -->
+  <url><loc>https://frankandalvy-cloud.github.io/how-we-pick/</loc></url>
+  <!-- SHIPPING -->
+  <url><loc>https://frankandalvy-cloud.github.io/gear/bushnell-tour-v6-shift/</loc></url>
+  <!-- SHIPPING -->
+  <url><loc>https://frankandalvy-cloud.github.io/gear/gifts-for-golfers/</loc></url>
+</urlset>

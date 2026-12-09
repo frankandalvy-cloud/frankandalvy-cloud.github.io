@@ -1,0 +1,5 @@
+# frankandalvy-cloud.github.io (GitHub Pages user site; robots.txt is read only at this host root)
+User-agent: *
+Allow: /
+
+Sitemap: https://frankandalvy-cloud.github.io/sitemap.xml
