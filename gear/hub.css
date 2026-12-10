@@ -188,10 +188,10 @@ html:not(.js) .bag3__cut { clip-path: none; }
 .ghero__title { position: relative; z-index: 1; margin: 0; font-weight: 800; text-transform: uppercase; line-height: .84; letter-spacing: -.02em; font-size: clamp(3.5rem, 17vw, 11rem); }
 .ghero__title .line { display: block; overflow-wrap: normal; }
 .ghero__cut { position: absolute; z-index: 2; right: -6%; top: 2%; width: min(62vw, 560px); pointer-events: none; }
-.ghero__cut img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 28px rgb(0 0 0 / .5)); }
+.ghero__cut img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 28px rgb(0 0 0 / .5)); -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 97%); mask-image: linear-gradient(to bottom, #000 78%, transparent 97%); }
 .ghero__copy { position: relative; z-index: 3; display: grid; gap: var(--s-4); max-width: 34rem; }
 .ghero__sub { max-width: 34ch; }
-@media (max-width: 767px) { .ghero__copy .btn--primary { width: 100%; } .ghero__cut { top: 6%; right: -12%; width: 70vw; } }
+@media (max-width: 767px) { .ghero__copy .btn--primary { width: 100%; } .ghero__in { align-content: center; gap: var(--s-5); } .ghero__cut { position: relative; order: -1; top: auto; right: auto; justify-self: end; width: min(64vw, 300px); margin-right: -4vw; } }
 @media (min-width: 900px) { .ghero__cut { right: 2%; top: 4%; width: min(44vw, 640px); } .ghero__title { font-size: clamp(5rem, 13vw, 12rem); } }
 @media (max-width: 359px) { .ghero__title { font-size: 3rem; } }
 @media (prefers-reduced-motion: no-preference) { .ghero__cut img { animation: gcut .9s cubic-bezier(.2,.7,.2,1) both; } @keyframes gcut { from { opacity: 0; transform: translateX(24px); } } }
