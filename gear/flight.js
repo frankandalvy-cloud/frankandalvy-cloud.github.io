@@ -22,6 +22,7 @@
   const track = rail.querySelector('.thumbs');
   const caption = studio.querySelector('.caption');
   const action = studio.querySelector('.buy');
+  const disclosure = studio.querySelector('.affiliate');
   const title = studio.querySelector('.item-title');
   const make = studio.querySelector('.item-make');
   const groups = studio.querySelector('.map-groups');
@@ -246,7 +247,7 @@
     if (row.dataset.piece === 'headcover') {
       make.textContent = row.dataset.detail;
       title.textContent = 'Spider headcover';
-    } else if (row.dataset.piece === 'pitching-wedge') {
+    } else if (row.dataset.piece === 'pitching-wedge' || row.dataset.piece === 'alignment-stick-covers') {
       make.textContent = row.dataset.detail;
       title.textContent = row.dataset.name;
     }
@@ -313,9 +314,10 @@
     updateHint();
     describe(row);
     caption.textContent = row.querySelector('.note').textContent;
-    const cta = row.querySelector('.buy').cloneNode(true);
-    cta.querySelector('a').dataset.gtgSlot = 'hero';
-    action.replaceChildren(...cta.childNodes);
+    const cta = row.querySelector('.buy')?.cloneNode(true);
+    if (cta) cta.querySelector('a').dataset.gtgSlot = 'hero';
+    action.replaceChildren(...(cta?.childNodes || []));
+    action.hidden = disclosure.hidden = !cta;
     buttons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === current));
       button.tabIndex = i === current ? 0 : -1;
@@ -367,7 +369,7 @@
   rail.querySelector('.next').addEventListener('click', () => choose(current + 1));
   const jump = studio.querySelector('.to-list');
   jump.firstChild.textContent = 'See all ' + rows.length + ' items ';
-  studio.querySelector('.affiliate').hidden = action.hidden = rail.hidden = false;
+  rail.hidden = false;
   const browse = select('.bag-browse');
   const filters = [...browse.querySelectorAll('button')];
   const count = browse.querySelector('.bag-count');

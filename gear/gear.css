@@ -223,8 +223,8 @@ h2 { font:400 clamp(44px,4.8vw,76px)/.99 var(--serif); letter-spacing:-.045em }
   .thumb { transition:transform .25s var(--fa-ease) }
 }
 
-.map-point[data-piece="headcover"] { --x:77%; --y:39%; }
-.map-point[data-piece="headcover"]:before { width:clamp(12px,1.4vw,26px); }
+.map-point[data-piece="alignment-stick-covers"] { --x:54%; --y:35%; }
+.map-point[data-piece="alignment-stick-covers"]:before { width:clamp(12px,1.4vw,26px); }
 .stage.show-alternate .object { visibility:hidden; }
 .stage.show-alternate .scene {
   margin:12px 0 0;
@@ -307,3 +307,5 @@ h2 { font:400 clamp(44px,4.8vw,76px)/.99 var(--serif); letter-spacing:-.045em }
   font-size:15px;
 }
 .bag-expand:hover { border-color:var(--black); }
+
+.thumbs button[data-piece="alignment-stick-covers"] small { white-space:normal; }
