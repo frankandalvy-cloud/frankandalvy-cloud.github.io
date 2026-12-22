@@ -72,7 +72,7 @@
 .w-page .v-close .v-body a { text-decoration-color: var(--muted); }
 .w-page .v-close .v-body a:hover { color: var(--ink); }
 
-@media (max-width: 599px) { .w-first .v-act { width: 100%; } .r-bay text:first-of-type { transform: translateY(-30px); } }
+@media (max-width: 599px) { .w-draw .wd { display: none; } .w-first .v-act { width: 100%; } .r-bay text:first-of-type { transform: translateY(-30px); } }
 @media (min-width: 600px) { .w-draw .ph { display: none; } }
 @media (min-width: 900px) and (max-width: 1199px) { .w-first .v-act { white-space: nowrap; padding-inline: 16px; } }
 @media (max-width: 359px) { .w-draw--map, .w-draw--bay { --w-t: 26px; } .w-draw--strip { --w-t: 14.5px; } .w-draw--room { --w-t: 17px; } .w-draw--swing { --w-t: 16px; } }
