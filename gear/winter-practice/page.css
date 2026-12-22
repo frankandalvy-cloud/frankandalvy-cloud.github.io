@@ -1,0 +1,146 @@
+/* Winter practice page only. Needs /gear/page.css. One idea sets the layout: the 8-foot room and the bay are drawn at one scale
+   (12 : 18 feet = 66.667% : 100% of the column), and the bay is big enough to hold its own plan. The strip is drawn closer up. */
+.w-page { --w-ground: var(--bg); }
+.w-page h3 { font-size: 1.125rem; line-height: 1.3; }
+.w-page .v-nav a[aria-current] { background-size: 100% 1px; }
+.w-sec { position: relative; padding-block: 96px 48px; }
+.w-sec + .w-sec { border-top: 1px solid var(--line); }
+.w-head > * + * { margin-top: 16px; }
+.w-nb { white-space: nowrap; }
+
+/* drawings */
+.w-draw { display: block; width: 100%; height: auto; overflow: visible; }
+.w-draw path, .w-draw circle { vector-effect: non-scaling-stroke; }
+.w-draw text { font: 400 var(--w-t, 16px) var(--font-text); fill: currentColor; }
+.w-draw .l { fill: none; stroke: currentColor; stroke-width: 2; }
+.w-draw .n { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.w-draw .g { fill: none; stroke: currentColor; stroke-width: 5; }
+.w-draw .s { fill: none; stroke: currentColor; stroke-width: 8; }
+.w-draw .h { fill: none; stroke: currentColor; stroke-width: 1; opacity: .6; }
+.w-draw .e { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 6 6; }
+.w-draw .d { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: .1 8; stroke-linecap: round; }
+.w-draw .f { fill: currentColor; }
+.w-draw .c { fill: var(--w-ground); }
+.w-draw .b { fill: var(--w-ground); stroke: currentColor; stroke-width: 2; }
+.w-draw .k .h { stroke: var(--accent); stroke-width: 1.5; opacity: 1; }
+.w-draw--map { --w-t: 23px; } .w-draw--strip { --w-t: 13px; } .w-draw--room { --w-t: 15px; } .w-draw--bay { --w-t: 23px; } .w-draw--swing { --w-t: 14px; }
+.w-draw .behind, .w-draw .in { display: none; }
+
+/* first screen, on the light ground */
+.w-first { --w-ground: var(--ink); --v-soft: #4A4538; --v-act-bg: var(--bg); --v-act-fg: var(--ink); background: var(--ink); color: var(--bg); }
+.w-first :focus-visible { outline-color: var(--bg); }
+.w-first__in { padding-block: 40px 32px; display: grid; gap: 28px; }
+.w-first__text > * + * { margin-top: 24px; }
+.w-pick li { border-top: 1px solid rgb(14 13 11 / .28); }
+.w-pick li:last-child { border-bottom: 1px solid rgb(14 13 11 / .28); }
+.w-pick a, .w-next a { display: block; padding: 13px 0; text-decoration: none; }
+.w-pick strong, .w-next strong { font-weight: 500; font-size: 1.125rem; line-height: 1.3; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 240ms var(--fa-ease-out); }
+.w-pick a:is(:hover, :focus-visible) strong, .w-next a:is(:hover, :focus-visible) strong { background-size: 100% 1px; }
+.w-pick span, .w-next span { display: block; color: var(--v-soft, var(--muted)); font-size: 1rem; line-height: 1.5; }
+.w-first .r { transition: opacity 240ms; }
+.w-first:has(a[href="#strip"]:is(:hover, :focus-visible)) .r:not(.r-strip),
+.w-first:has(a[href="#ceiling"]:is(:hover, :focus-visible)) .r:not(.r-room),
+.w-first:has(a[href="#bay"]:is(:hover, :focus-visible)) .r:not(.r-bay) { opacity: .16; }
+
+/* the swing test */
+.w-steps { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: s; }
+.w-steps li { counter-increment: s; position: relative; padding: 14px 0 14px 40px; border-top: 1px solid var(--line); }
+.w-steps li::before { content: counter(s); position: absolute; left: 0; top: 14px; font-size: 1.125rem; line-height: 1.3; font-weight: 500; }
+.w-steps .v-body, .w-plan .v-body, .w-safe__list .v-body { margin-top: 4px; }
+.w-steps + .v-small { max-width: none; margin-top: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.w-test__draw { margin-top: 40px; }
+
+/* the 10-minute plans: on wide screens each column is as wide as its minutes */
+.w-plan { margin-top: 32px; display: grid; gap: 28px; }
+.w-plan li { border-top: 1px solid var(--line); padding-top: 12px; }
+.w-min { font-size: .875rem; line-height: 1.5; color: var(--muted); }
+.w-score { margin-top: 8px; font-size: 1rem; line-height: 1.5; }
+.w-score span { color: var(--muted); }
+.w-score span::after { content: ": "; }
+.w-strip__draw, .w-room__draw, .w-bay__draw { margin-top: 48px; }
+.w-gear { margin-top: 32px; }
+.w-gear li + li { margin-top: 12px; }
+.w-gear li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; }
+.w-gear li > .v-small { flex-basis: 100%; }
+
+/* safety and next steps */
+.w-safe__list { display: grid; gap: 24px; margin-top: 32px; }
+.w-safe__list li { border-top: 1px solid var(--line); padding-top: 14px; }
+.w-next { margin-top: 56px; border-bottom: 1px solid var(--line); }
+.w-next a { border-top: 1px solid var(--line); padding: 18px 0; }
+.w-page .v-close { border-top: 0; }
+.w-page .v-close .v-body a { text-decoration-color: var(--muted); }
+.w-page .v-close .v-body a:hover { color: var(--ink); }
+
+@media (max-width: 599px) { .w-first .v-act { width: 100%; } .r-bay text:first-of-type { transform: translateY(-30px); } }
+@media (min-width: 600px) { .w-draw .ph { display: none; } }
+@media (min-width: 900px) and (max-width: 1199px) { .w-first .v-act { white-space: nowrap; padding-inline: 16px; } }
+@media (max-width: 359px) { .w-draw--map, .w-draw--bay { --w-t: 26px; } .w-draw--strip { --w-t: 14.5px; } .w-draw--room { --w-t: 17px; } .w-draw--swing { --w-t: 16px; } }
+@media (max-width: 899px) { .w-bay__in { display: flex; flex-direction: column; } .w-bay__text { display: contents; } .w-bay__draw { order: 1; } .w-bay .w-gear { order: 2; } }
+@media (min-width: 600px) and (max-width: 899px) {
+  .w-draw--map, .w-draw--bay { --w-t: 13px; } .w-draw--strip { width: 55.556%; --w-t: 13.2px; } .w-draw--room { width: 66.667%; --w-t: 13.2px; } .w-draw--swing { --w-t: 10.4px; width: 80%; }
+  .w-draw .behind, .w-draw .in { display: inline; }
+  .w-safe__list { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .w-sec { min-height: 100svh; padding-block: var(--v-pad) 48px; }
+  .w-draw--map { --w-t: 14px; } .w-draw--strip { --w-t: 7.2px; } .w-draw--room { --w-t: 10px; } .w-draw--bay { --w-t: 9px; } .w-draw--swing { --w-t: 10px; }
+  .w-draw .behind, .w-draw .in { display: inline; }
+  .w-first { display: flex; min-height: calc(100svh - var(--v-head)); }
+  .w-first__in { grid-template: "h h" auto "t d" 1fr "c d" auto / minmax(0, 1fr) 66.667%; column-gap: 48px; row-gap: 0; padding-block: 56px 40px; }
+  .w-first h1 { grid-area: h; margin-bottom: 40px; }
+  .w-first__text { grid-area: t; }
+  .w-first__draw { grid-area: d; align-self: end; }
+  .w-first__disc { grid-area: c; align-self: end; padding-top: 24px; }
+  .w-test, .w-strip, .w-room { display: flex; }
+  .w-test__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+  .w-test__draw { margin: 0; position: relative; }
+  .w-test__draw svg { position: absolute; inset: 0; height: 100%; }
+  .w-strip__in { display: grid; grid-template: "h h" auto "p p" auto "g d" 1fr / minmax(0, 1fr) calc(70% - 9.6px); column-gap: 48px; }
+  .w-strip .w-head { grid-area: h; display: grid; grid-template-columns: calc(30% - 14.4px) minmax(0, 1fr); gap: 24px; }
+  .w-strip .w-head > * + * { margin-top: 6px; }
+  .w-strip .w-plan { grid-area: p; }
+  .w-strip__draw { grid-area: d; align-self: end; }
+  .w-strip .w-gear { grid-area: g; align-self: end; }
+  .w-plan--343 { grid-template-columns: 3fr 4fr 3fr; gap: 24px; }
+  .w-plan--433 { grid-template-columns: 4fr 3fr 3fr; gap: 24px; }
+  .w-room__in { display: grid; grid-template: "h d" auto "p d" auto "g d" 1fr / minmax(0, 1fr) var(--w-room, 58%); column-gap: 48px; }
+  .w-room .w-head { grid-area: h; } .w-room .w-plan { grid-area: p; } .w-room .w-gear { grid-area: g; align-self: end; }
+  .w-room__draw { grid-area: d; margin: 0; }
+  .w-bay .w-gear { display: grid; grid-template-columns: 4fr 3fr 3fr; gap: 24px; }
+  .w-bay .w-gear li { margin: 0; align-content: start; justify-content: start; }
+  .w-safe { min-height: 0; padding-bottom: 0; }
+  .w-safe__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .w-next { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+}
+@media (min-width: 1200px) {
+  .w-draw--map { --w-t: 10px; } .w-draw--strip { --w-t: 5.6px; } .w-draw--room, .w-draw--bay { --w-t: 7px; } .w-draw--swing { --w-t: 8px; }
+  .w-room { --w-room: 66.667%; }
+}
+@media (min-width: 1400px) {
+  /* the third room is big enough to hold its own plan */
+  .w-bay { padding-block: 80px 20px; }
+  .w-bay__in { position: relative; }
+  .w-bay__draw { margin: 0; }
+  .w-bay__text { position: absolute; inset: 0 var(--margin) auto; padding: 28px 8% 0 32px; }
+  .w-bay .w-head { display: grid; grid-template-columns: 4fr 3fr 3fr; gap: 24px; }
+  .w-bay .w-head > p { grid-column: 2 / -1; }
+  .w-draw .lo { display: none; }
+  .w-bay .w-head > * + * { margin-top: 4px; }
+
+}
+
+/* the swing builds club by club as its section arrives; without support, or with reduced motion, it is simply there */
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .w-test__draw { view-timeline: --swing block; }
+    .w-s { animation: w-strobe linear both; animation-timeline: --swing; animation-range: entry calc(35% + var(--i) * 2%) entry calc(43% + var(--i) * 2%); }
+    @keyframes w-strobe { from { opacity: .08; } }
+  }
+}
+
+/* narrow desktop: the text runs longer than the drawing, so the drawing sits level with its middle */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .w-room__draw, .w-test__draw { align-self: center; }
+  .w-test__draw svg { position: static; height: auto; }
+}
